@@ -58,7 +58,7 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-bg">
+    <header className="sticky -top-[35px] z-50 bg-bg">
       <div className="border-b border-line">
         <div className="mx-auto flex h-[34px] max-w-[1360px] items-center justify-end px-4 md:justify-between md:px-6">
           <p className="hidden text-[11px] uppercase tracking-[0.2em] text-muted md:block">
@@ -89,19 +89,19 @@ export default function Header() {
 
           <nav aria-label="Main" className="ml-5 hidden h-full lg:block">
             <ul className="flex h-full items-center gap-[18px]">
-              {mainNav.map((link) => {
+              {mainNav?.map((link) => {
                 const active = link.href === pathname;
                 return (
-                  <li key={link.label} className="h-full">
+                  <li key={link?.label} className="h-full">
                     <a
-                      href={link.href}
+                      href={link?.href}
                       aria-current={active ? "page" : undefined}
-                      target={link.external ? "_blank" : undefined}
-                      rel={link.external ? "noopener noreferrer" : undefined}
+                      target={link?.external ? "_blank" : undefined}
+                      rel={link?.external ? "noopener noreferrer" : undefined}
                       className={`relative flex h-full items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-colors hover:text-white ${active ? "text-white" : "text-white/70"} ${focusRing}`}
                     >
-                      {link.label}
-                      {link.external && <ExternalIcon className="size-[11px]" aria-hidden="true" />}
+                      {link?.label}
+                      {link?.external && <ExternalIcon className="size-[11px]" aria-hidden="true" />}
                       {active && <span className="absolute inset-x-0 bottom-0 h-[3px] bg-brand-blue" />}
                     </a>
                   </li>
@@ -170,20 +170,20 @@ export default function Header() {
 
           <nav aria-label="Main" className="px-4 md:px-6">
             <ul>
-              {mainNav.map((link) => {
-                const active = link.href === pathname;
+              {mainNav?.map((link) => {
+                const active = link?.href === pathname;
                 return (
-                  <li key={link.label} className="border-b border-line">
+                  <li key={link?.label} className="border-b border-line">
                     <a
-                      href={link.href}
+                      href={link?.href}
                       aria-current={active ? "page" : undefined}
-                      target={link.external ? "_blank" : undefined}
-                      rel={link.external ? "noopener noreferrer" : undefined}
+                      target={link?.external ? "_blank" : undefined}
+                      rel={link?.external ? "noopener noreferrer" : undefined}
                       onClick={closeMenu}
                       className={`flex min-h-12 items-center gap-2 py-3 text-sm font-semibold uppercase tracking-[0.08em] ${active ? "text-white" : "text-white/70"} ${focusRing}`}
                     >
-                      {link.label}
-                      {link.external && <ExternalIcon className="size-3" aria-hidden="true" />}
+                      {link?.label}
+                      {link?.external && <ExternalIcon className="size-3" aria-hidden="true" />}
                     </a>
                   </li>
                 );

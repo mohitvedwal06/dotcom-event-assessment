@@ -1,0 +1,81 @@
+import { tvNews } from "@/data/tvNews";
+import ArrowIcon from "@/assets/icons/arrow.svg";
+import NewsIcon from "@/assets/icons/news.svg";
+import PlayIcon from "@/assets/icons/play.svg";
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+
+const insetFocusRing =
+  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue";
+
+const placeholder = "bg-[linear-gradient(135deg,#1c2637_0%,#111826_60%,#0c111b_100%)]";
+
+export default function TvNewsSidebar() {
+  const [featured, ...rest] = tvNews;
+
+  return (
+    <aside aria-labelledby="tv-news-heading" className="lg:relative">
+      <div className="flex h-full flex-col lg:absolute lg:inset-0">
+        <div className="mb-3 flex items-center justify-between">
+          <h2
+            id="tv-news-heading"
+            className="border-l-[3px] border-brand-blue pl-2.5 text-[11px] font-extrabold uppercase tracking-[0.2em]"
+          >
+            EIEV TV News
+          </h2>
+          <span className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.15em] text-[#2fbf71]">
+            <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
+            Updating
+          </span>
+        </div>
+  
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-line bg-surface">
+          <a href="#" className={`group block shrink-0 border-b border-line p-3.5 ${insetFocusRing}`}>
+            <div className={`aspect-[16/9] rounded border border-line ${placeholder}`} />
+            <h3 className="mt-4 text-[17px] font-bold leading-snug group-hover:underline">
+              {featured?.title}
+            </h3>
+            <p className="mt-2 text-[11px] text-muted">
+              {featured?.date} · {featured?.label}
+            </p>
+          </a>
+  
+          <ul className="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
+            {rest?.map((item) => (
+              <li key={item?.title} className="border-b border-line last:border-b-0">
+                <a href="#" className={`group flex gap-2.5 p-3.5 ${insetFocusRing}`}>
+                  <span
+                    className={`flex h-8 w-[50px] shrink-0 items-center justify-center rounded border border-line text-white/80 ${placeholder}`}
+                  >
+                    {item?.video ? (
+                      <PlayIcon className="size-3.5" aria-hidden="true" />
+                    ) : (
+                      <NewsIcon className="size-3.5" aria-hidden="true" />
+                    )}
+                  </span>
+                  <span>
+                    <span className="line-clamp-2 text-[12px] font-semibold leading-snug group-hover:underline">
+                      {item?.title}
+                    </span>
+                    <span className="mt-1 block text-[10px] text-muted">
+                      {item?.date} · {item?.label}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+  
+        <a
+          href="#"
+          className={`mt-2.5 flex h-[34px] items-center justify-center gap-2 rounded-md border border-line bg-surface text-[10px] font-bold uppercase tracking-[0.15em] transition-colors hover:border-muted/50 ${focusRing}`}
+        >
+          All EIEV TV news
+          <ArrowIcon className="size-3" aria-hidden="true" />
+        </a>
+      </div>
+    </aside>
+  );
+}
