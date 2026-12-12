@@ -65,13 +65,13 @@ export default function Header() {
             The digital home of equestrian sports
           </p>
           <ul className="flex items-center gap-[7px]">
-            {socialLinks.map((link) => {
-              const Icon = socialIcons[link.label];
+            {socialLinks?.map((link) => {
+              const Icon = socialIcons?.[link?.label];
               return (
-                <li key={link.label}>
+                <li key={link?.label}>
                   <a
-                    href={link.href}
-                    aria-label={`EIEV on ${link.label}`}
+                    href={link?.href}
+                    aria-label={`EIEV on ${link?.label}`}
                     className={`flex size-6 items-center justify-center rounded border border-line text-white transition-colors hover:border-muted ${focusRing}`}
                   >
                     <Icon className="size-3" aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function Header() {
           <nav aria-label="Main" className="ml-5 hidden h-full lg:block">
             <ul className="flex h-full items-center gap-[18px]">
               {mainNav?.map((link) => {
-                const active = link.href === pathname;
+                const active = link?.href === pathname;
                 return (
                   <li key={link?.label} className="h-full">
                     <a
