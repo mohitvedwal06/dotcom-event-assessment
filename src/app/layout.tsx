@@ -9,6 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const archivo = Archivo({
   subsets: ["latin"],
   weight: ["800", "900"],
+  style: ["normal", "italic"],
   variable: "--font-archivo",
 });
 

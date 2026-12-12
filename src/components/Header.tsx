@@ -89,10 +89,10 @@ export default function Header() {
         <div className="mx-auto flex h-[68px] max-w-[1360px] items-center px-4 md:px-6">
           <Logo />
 
-          <nav aria-label="Main" className="ml-5 hidden h-full lg:block">
-            <ul className="flex h-full items-center gap-[18px]">
+          <nav aria-label="Main" className="ml-5 hidden h-full shrink-0 xl:block">
+            <ul className="flex h-full items-center gap-4 2xl:gap-[18px]">
               {mainNav?.map((link) => {
-                const active = link?.href === pathname;
+                const active = isActive(link?.href, pathname);
                 return (
                   <li key={link?.label} className="h-full">
                     <a
@@ -112,24 +112,24 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2.5">
+          <div className="ml-auto flex items-center gap-2.5 pl-4">
             <a
               href="#"
               lang="ar"
-              className={`hidden h-10 items-center rounded-md border border-line bg-surface px-3 text-[13px] transition-colors hover:border-muted lg:flex ${focusRing}`}
+              className={`hidden h-10 items-center rounded-md border border-line bg-surface px-3 text-[13px] transition-colors hover:border-muted md:flex ${focusRing}`}
             >
               العربية
             </a>
             <button
               type="button"
               aria-label="Search"
-              className={`hidden size-10 items-center justify-center rounded-md border border-line bg-surface transition-colors hover:border-muted lg:flex ${focusRing}`}
+              className={`hidden size-10 items-center justify-center rounded-md border border-line bg-surface transition-colors hover:border-muted md:flex ${focusRing}`}
             >
               <SearchIcon className="size-4" aria-hidden="true" />
             </button>
             <a
               href="#live"
-              className={`flex h-9 items-center gap-2 rounded-md bg-live-red px-3 text-xs font-bold uppercase tracking-[0.08em] transition-colors hover:bg-[#b81b31] lg:h-10 lg:px-5 lg:text-[13px] ${focusRing}`}
+              className={`flex h-9 items-center gap-2 rounded-md bg-live-red px-3 text-xs font-bold uppercase tracking-[0.08em] transition-colors hover:bg-[#b81b31] md:h-10 md:px-5 md:text-[13px] ${focusRing}`}
             >
               <span className="size-1.5 rounded-full bg-white" aria-hidden="true" />
               Watch live
@@ -141,7 +141,7 @@ export default function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
-              className={`flex size-10 items-center justify-center rounded-md border border-line bg-surface lg:hidden ${focusRing}`}
+              className={`flex size-10 items-center justify-center rounded-md border border-line bg-surface xl:hidden ${focusRing}`}
             >
               <MenuIcon className="size-5" aria-hidden="true" />
             </button>
@@ -155,7 +155,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 overflow-y-auto bg-bg lg:hidden"
+          className="fixed inset-0 z-50 overflow-y-auto bg-bg xl:hidden"
         >
           <div className="flex h-[68px] items-center justify-between border-b border-line px-4 md:px-6">
             <Logo />
@@ -173,7 +173,7 @@ export default function Header() {
           <nav aria-label="Main" className="px-4 md:px-6">
             <ul>
               {mainNav?.map((link) => {
-                const active = link?.href === pathname;
+                const active = isActive(link?.href, pathname);
                 return (
                   <li key={link?.label} className="border-b border-line">
                     <a
@@ -229,4 +229,9 @@ function Logo() {
       />
     </Link>
   );
+}
+
+function isActive(href: string, pathname: string) {
+  if (href === "/" || !href.startsWith("/")) return href === pathname;
+  return pathname.startsWith(href);
 }

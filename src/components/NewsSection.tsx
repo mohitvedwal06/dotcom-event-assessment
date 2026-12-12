@@ -30,7 +30,7 @@ export default function NewsSection() {
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,596fr)_minmax(0,532fr)]">
         <a href="#" className={`group block ${focusRing}`}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-surface">
+          <div className="relative aspect-video overflow-hidden rounded-md lg:aspect-[4/3] border border-line bg-surface">
             <Image
               src={featured?.image}
               alt=""

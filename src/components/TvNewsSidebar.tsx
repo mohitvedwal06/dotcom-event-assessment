@@ -30,14 +30,25 @@ export default function TvNewsSidebar() {
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-line bg-surface">
-          <a href="#" className={`group block shrink-0 border-b border-line p-3.5 ${insetFocusRing}`}>
+          <a
+            href="#"
+            className={`group block shrink-0 border-b border-line p-3.5 sm:grid sm:grid-cols-2 sm:items-center sm:gap-5 lg:block ${insetFocusRing}`}
+          >
             <div className="relative aspect-[16/9] overflow-hidden rounded border border-line bg-bg">
-              <Image src={featured?.image} alt="" fill sizes="250px" className="object-cover" />
+              <Image
+                src={featured?.image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 250px, (min-width: 640px) 50vw, 100vw"
+                className="object-cover"
+              />
             </div>
-            <h3 className="mt-4 text-[17px] font-bold leading-snug group-hover:underline">{featured?.title}</h3>
-            <p className="mt-2 text-[11px] text-muted">
-              {featured?.date} · {featured?.label}
-            </p>
+            <div className="mt-4 sm:mt-0 lg:mt-4">
+              <h3 className="text-[17px] font-bold leading-snug group-hover:underline">{featured?.title}</h3>
+              <p className="mt-2 text-[11px] text-muted">
+                {featured?.date} · {featured?.label}
+              </p>
+            </div>
           </a>
 
           <ul className="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">

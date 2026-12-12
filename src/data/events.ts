@@ -14,6 +14,7 @@ export type SportCalendar = {
   sport: string;
   columns: string[];
   videosLabel?: string;
+  videosHref?: string;
   countryFilter: boolean;
   upcoming: CalendarEvent[];
   upcomingCount?: number;
@@ -31,6 +32,7 @@ export const calendars: SportCalendar[] = [
     sport: "Endurance",
     columns: ["Round", "Race", "Date", "Category", "Status"],
     videosLabel: "Riders clips",
+    videosHref: "/endurance/riders-clips",
     countryFilter: true,
     upcomingCount: 240,
     passedCount: 91,

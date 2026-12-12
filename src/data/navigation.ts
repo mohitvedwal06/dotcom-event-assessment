@@ -4,7 +4,7 @@ export type FooterColumn = { title: string; links: NavLink[] };
 
 export const mainNav: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Endurance", href: "#" },
+  { label: "Endurance", href: "/endurance" },
   { label: "Jumping", href: "#" },
   { label: "Flat Racing", href: "#" },
   { label: "Camel Racing", href: "#" },

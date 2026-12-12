@@ -39,9 +39,9 @@ export default function EievTv() {
         <div className="order-last lg:relative lg:order-none">
           <div className="flex h-full flex-col lg:absolute lg:inset-0">
             <h3 className="mb-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">Playlist</h3>
-            <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
+            <ul className="grid min-h-0 flex-1 gap-2 overflow-y-auto sm:grid-cols-2 lg:flex lg:flex-col [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
               {videos?.map((item, index) => (
-                <li key={item?.title} className="flex min-h-[62px] flex-1">
+                <li key={item?.title} className="flex min-h-[62px] lg:flex-1">
                   <button
                     type="button"
                     aria-pressed={index === activeIndex}

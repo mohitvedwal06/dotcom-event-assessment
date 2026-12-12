@@ -46,7 +46,7 @@ export default function LivePlayer() {
           <span>{channels?.length} feeds</span>
         </div>
 
-        <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
           {channels?.map((channel) => {
             const selected = channel?.name === active;
             return (

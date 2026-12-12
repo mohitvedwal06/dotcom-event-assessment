@@ -61,15 +61,15 @@ export default function EventsCalendar() {
           </div>
 
           <div className="flex flex-wrap gap-1.5">
-            {calendars.map((item, index) => (
+            {calendars?.map((item, index) => (
               <button
-                key={item.sport}
+                key={item?.sport}
                 type="button"
                 aria-pressed={index === sportIndex}
                 onClick={() => selectSport(index)}
                 className={`h-[30px] rounded px-3.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-colors ${index === sportIndex ? "bg-white text-bg" : "border border-line bg-surface text-white/80 hover:text-white"} ${focusRing}`}
               >
-                {item.sport}
+                {item?.sport}
               </button>
             ))}
           </div>
@@ -78,17 +78,17 @@ export default function EventsCalendar() {
         <div className="mt-4 overflow-hidden rounded-lg border border-line bg-[#0b101a]">
           <div className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div className="flex flex-wrap gap-2">
-              {calendar.passed && (
+              {calendar?.passed && (
                 <>
                   <TabButton
                     label="Upcoming"
-                    count={calendar.upcomingCount}
+                    count={calendar?.upcomingCount}
                     active={!showPassed}
                     onClick={() => selectTab(false)}
                   />
                   <TabButton
                     label="Passed"
-                    count={calendar.passedCount}
+                    count={calendar?.passedCount}
                     active={showPassed}
                     onClick={() => selectTab(true)}
                   />
@@ -96,18 +96,18 @@ export default function EventsCalendar() {
               )}
               {calendar.videosLabel && (
                 <a
-                  href="#"
+                  href={calendar?.videosHref ?? "#"}
                   className={`flex h-[30px] items-center gap-2.5 rounded-md border border-line pl-1.5 pr-3 text-[10px] font-bold uppercase tracking-[0.15em] transition-colors hover:border-live-red ${focusRing}`}
                 >
                   <span className="flex size-5 items-center justify-center rounded-full bg-live-red">
                     <PlayFilledIcon className="ml-px size-2.5" aria-hidden="true" />
                   </span>
-                  {calendar.videosLabel}
+                  {calendar?.videosLabel}
                 </a>
               )}
             </div>
 
-            {calendar.countryFilter && (
+            {calendar?.countryFilter && (
               <div className="flex items-center gap-3">
                 <label
                   htmlFor="events-country"
@@ -144,87 +144,93 @@ export default function EventsCalendar() {
             )}
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left">
-              <thead className="border-y border-line bg-bg/40 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">
-                <tr>
-                  <th scope="col" className="w-[75px] py-3 pl-4 font-semibold">
-                    {calendar.columns[0]}
-                  </th>
-                  <th scope="col" className="py-3 font-semibold">
-                    {calendar.columns[1]}
-                  </th>
-                  <th scope="col" className="w-[145px] py-3 font-semibold">
-                    {calendar.columns[2]}
-                  </th>
-                  <th scope="col" className="w-[215px] py-3 font-semibold">
-                    {calendar.columns[3]}
-                  </th>
-                  <th scope="col" className="w-[130px] py-3 pr-4 text-right font-semibold">
-                    {calendar.columns[4]}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((event) => (
-                  <tr
-                    key={event.round + event.name}
-                    className={`border-b border-line last:border-b-0 ${rowStyle(event.status)}`}
-                  >
-                    <td className="py-3 pl-4 text-xs font-bold text-[#4a86cf]">{event.round}</td>
-                    <td className="py-3 pr-4">
-                      <div className="flex items-center gap-3">
-                        {event.flag && (
-                          <Image
-                            src={`/flags/${event.flag}.svg`}
-                            alt=""
-                            width={22}
-                            height={16}
-                            className="h-4 w-[22px] shrink-0 rounded-sm object-cover"
-                          />
-                        )}
-                        {event.dot && (
-                          <span className="flex w-[22px] shrink-0 justify-center" aria-hidden="true">
-                            <span className="size-2 rounded-full" style={{ backgroundColor: event.dot }} />
-                          </span>
-                        )}
-                        <div>
-                          <p className="text-[13px] font-semibold">{event.name}</p>
-                          <p className="mt-0.5 text-[11px] text-muted">{event.location}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 text-xs font-semibold">{event.date}</td>
-                    <td className="py-3 text-xs text-white/80">{event.category}</td>
-                    <td className="py-3 pr-4 text-right">
-                      <span
-                        className={`inline-flex h-6 items-center gap-1.5 rounded px-2.5 text-[9px] font-bold uppercase tracking-[0.15em] ${statusStyles[event.status]}`}
-                      >
-                        {!statusesWithoutDot.includes(event.status) && (
-                          <span className="size-1 rounded-full bg-current" aria-hidden="true" />
-                        )}
-                        {event.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-                {rows.length === 0 && (
-                  <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-muted">
-                      No events to show.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+          <ul className="border-t border-line lg:hidden">
+            {rows?.map((event) => (
+              <li
+                key={event?.round + event?.name}
+                className={`border-b border-line px-4 py-3.5 last:border-b-0 ${rowStyle(event?.status)}`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-bold text-[#4a86cf]">{event?.round}</span>
+                  <StatusBadge status={event?.status} />
+                </div>
+                <div className="mt-2.5 flex items-start gap-3">
+                  <EventMarker flag={event?.flag} dot={event?.dot} />
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-semibold">{event?.name}</p>
+                    <p className="mt-0.5 text-[11px] text-muted">{event?.location}</p>
+                    <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                      <dt className="sr-only">{calendar.columns[2]}</dt>
+                      <dd className="font-semibold">{event?.date}</dd>
+                      <dt className="sr-only">{calendar.columns[3]}</dt>
+                      <dd className="text-white/80">{event?.category}</dd>
+                    </dl>
+                  </div>
+                </div>
+              </li>
+            ))}
+            {rows.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted">No events to show.</li>}
+          </ul>
 
-          {calendar.moreLabel && (
+          <table className="hidden w-full text-left lg:table">
+            <thead className="border-y border-line bg-bg/40 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">
+              <tr>
+                <th scope="col" className="w-[75px] py-3 pl-4 font-semibold">
+                  {calendar?.columns[0]}
+                </th>
+                <th scope="col" className="py-3 font-semibold">
+                  {calendar?.columns[1]}
+                </th>
+                <th scope="col" className="w-[145px] py-3 font-semibold">
+                  {calendar?.columns[2]}
+                </th>
+                <th scope="col" className="w-[215px] py-3 font-semibold">
+                  {calendar?.columns[3]}
+                </th>
+                <th scope="col" className="w-[130px] py-3 pr-4 text-right font-semibold">
+                  {calendar?.columns[4]}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((event) => (
+                <tr
+                  key={event?.round + event?.name}
+                  className={`border-b border-line last:border-b-0 ${rowStyle(event?.status)}`}
+                >
+                  <td className="py-3 pl-4 text-xs font-bold text-[#4a86cf]">{event?.round}</td>
+                  <td className="py-3 pr-4">
+                    <div className="flex items-center gap-3">
+                      <EventMarker flag={event?.flag} dot={event?.dot} />
+                      <div>
+                        <p className="text-[13px] font-semibold">{event?.name}</p>
+                        <p className="mt-0.5 text-[11px] text-muted">{event?.location}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="py-3 text-xs font-semibold">{event?.date}</td>
+                  <td className="py-3 text-xs text-white/80">{event?.category}</td>
+                  <td className="py-3 pr-4 text-right">
+                    <StatusBadge status={event?.status} />
+                  </td>
+                </tr>
+              ))}
+              {rows?.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="px-4 py-8 text-center text-sm text-muted">
+                    No events to show.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+
+          {calendar?.moreLabel && (
             <a
               href="#"
               className={`flex items-center justify-between border-t border-line px-4 py-3.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#4a86cf] hover:text-white ${focusRing}`}
             >
-              {calendar.moreLabel}
+              {calendar?.moreLabel}
               <ArrowIcon className="size-3" aria-hidden="true" />
             </a>
           )}
@@ -263,5 +269,36 @@ function TabButton({
         {count}
       </span>
     </button>
+  );
+}
+
+function EventMarker({ flag, dot }: { flag?: string; dot?: string }) {
+  if (flag) {
+    return (
+      <Image
+        src={`/flags/${flag}.svg`}
+        alt=""
+        width={22}
+        height={16}
+        className="h-4 w-[22px] shrink-0 rounded-sm object-cover"
+      />
+    );
+  }
+
+  return (
+    <span className="flex h-4 w-[22px] shrink-0 items-center justify-center" aria-hidden="true">
+      <span className="size-2 rounded-full" style={{ backgroundColor: dot }} />
+    </span>
+  );
+}
+
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <span
+      className={`inline-flex h-6 shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-2.5 text-[9px] font-bold uppercase tracking-[0.15em] ${statusStyles[status]}`}
+    >
+      {!statusesWithoutDot.includes(status) && <span className="size-1 rounded-full bg-current" aria-hidden="true" />}
+      {status}
+    </span>
   );
 }
