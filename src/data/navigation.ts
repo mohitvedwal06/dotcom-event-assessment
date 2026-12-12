@@ -16,11 +16,11 @@ export const mainNav: NavLink[] = [
 ];
 
 export const socialLinks: NavLink[] = [
-  { label: "Instagram", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "Facebook", href: "#" },
-  { label: "TikTok", href: "#" },
-  { label: "X", href: "#" },
+  { label: "Instagram", href: "https://www.instagram.com/eiev_endurance", external: true },
+  { label: "YouTube", href: "https://www.youtube.com/@eievtv", external: true },
+  { label: "Facebook", href: "https://www.facebook.com/p/Emirates-International-Endurance-Village-EIEV-61592553172221/", external: true },
+  { label: "TikTok", href: "https://www.tiktok.com/@eiev_endurance", external: true },
+  { label: "X", href: "https://x.com/EievEndurance", external: true },
 ];
 
 export const footerColumns: FooterColumn[] = [

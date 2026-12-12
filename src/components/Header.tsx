@@ -72,6 +72,8 @@ export default function Header() {
                   <a
                     href={link?.href}
                     aria-label={`EIEV on ${link?.label}`}
+                    target={link?.external ? "_blank" : undefined}
+                    rel={link?.external ? "noopener noreferrer" : undefined}
                     className={`flex size-6 items-center justify-center rounded border border-line text-white transition-colors hover:border-muted ${focusRing}`}
                   >
                     <Icon className="size-3" aria-hidden="true" />
