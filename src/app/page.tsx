@@ -3,6 +3,7 @@ import LivePlayer from "@/components/LivePlayer";
 import TvNewsSidebar from "@/components/TvNewsSidebar";
 import EventsCalendar from "@/components/EventsCalendar";
 import EievTv from "@/components/EievTv";
+import NewsSection from "@/components/NewsSection";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       </section>
       <EventsCalendar />
       <EievTv />
+      <NewsSection />
     </main>
   );
 }

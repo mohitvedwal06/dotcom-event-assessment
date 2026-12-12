@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { tvNews } from "@/data/tvNews";
 import ArrowIcon from "@/assets/icons/arrow.svg";
 import NewsIcon from "@/assets/icons/news.svg";
@@ -8,8 +9,6 @@ const focusRing =
 
 const insetFocusRing =
   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue";
-
-const placeholder = "bg-[linear-gradient(135deg,#1c2637_0%,#111826_60%,#0c111b_100%)]";
 
 export default function TvNewsSidebar() {
   const [featured, ...rest] = tvNews;
@@ -29,29 +28,29 @@ export default function TvNewsSidebar() {
             Updating
           </span>
         </div>
-  
+
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-line bg-surface">
           <a href="#" className={`group block shrink-0 border-b border-line p-3.5 ${insetFocusRing}`}>
-            <div className={`aspect-[16/9] rounded border border-line ${placeholder}`} />
-            <h3 className="mt-4 text-[17px] font-bold leading-snug group-hover:underline">
-              {featured?.title}
-            </h3>
+            <div className="relative aspect-[16/9] overflow-hidden rounded border border-line bg-bg">
+              <Image src={featured?.image} alt="" fill sizes="250px" className="object-cover" />
+            </div>
+            <h3 className="mt-4 text-[17px] font-bold leading-snug group-hover:underline">{featured?.title}</h3>
             <p className="mt-2 text-[11px] text-muted">
               {featured?.date} · {featured?.label}
             </p>
           </a>
-  
+
           <ul className="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
             {rest?.map((item) => (
               <li key={item?.title} className="border-b border-line last:border-b-0">
                 <a href="#" className={`group flex gap-2.5 p-3.5 ${insetFocusRing}`}>
-                  <span
-                    className={`flex h-8 w-[50px] shrink-0 items-center justify-center rounded border border-line text-white/80 ${placeholder}`}
-                  >
+                  <span className="relative flex h-8 w-[50px] shrink-0 items-center justify-center overflow-hidden rounded border border-line bg-bg">
+                    <Image src={item?.image} alt="" fill sizes="50px" className="object-cover" />
+                    <span className="absolute inset-0 bg-black/45" />
                     {item?.video ? (
-                      <PlayIcon className="size-3.5" aria-hidden="true" />
+                      <PlayIcon className="relative size-3.5" aria-hidden="true" />
                     ) : (
-                      <NewsIcon className="size-3.5" aria-hidden="true" />
+                      <NewsIcon className="relative size-3.5" aria-hidden="true" />
                     )}
                   </span>
                   <span>
@@ -67,7 +66,7 @@ export default function TvNewsSidebar() {
             ))}
           </ul>
         </div>
-  
+
         <a
           href="#"
           className={`mt-2.5 flex h-[34px] items-center justify-center gap-2 rounded-md border border-line bg-surface text-[10px] font-bold uppercase tracking-[0.15em] transition-colors hover:border-muted/50 ${focusRing}`}
